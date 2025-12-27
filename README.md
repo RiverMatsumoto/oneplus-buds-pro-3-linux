@@ -36,3 +36,10 @@ then run the install script:
 ```sh
 ./install.sh
 ```
+
+## Uninstallation
+ 
+If you need to uninstall run the uninstall script
+```sh
+./uninstall.sh
+```

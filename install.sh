@@ -1,29 +1,23 @@
-#!/usr/bin/env bash
+#!/usr/bin/env sh
 set -e
 
-REQUIRED_PKGS=(
-  pipewire
-  wireplumber
-  bluez
-  bluez-utils
-)
+REQUIRED_PKGS="pipewire wireplumber bluez bluez-utils"
+MISSING=""
 
-missing=()
-
-for pkg in "${REQUIRED_PKGS[@]}"; do
-  if ! pacman -Q "$pkg" &>/dev/null; then
-    missing+=("$pkg")
+for pkg in $REQUIRED_PKGS; do
+  if ! pacman -Q "$pkg" >/dev/null 2>&1; then
+    MISSING="$MISSING $pkg"
   fi
 done
 
-if [ "${#missing[@]}" -ne 0 ]; then
+if [ -n "$MISSING" ]; then
   echo "ERROR: Required packages are not installed:"
-  for pkg in "${missing[@]}"; do
+  for pkg in $MISSING; do
     echo "  - $pkg"
   done
   echo
   echo "Install them first using:"
-  echo "  sudo pacman -S ${missing[*]}"
+  echo "  sudo pacman -S$MISSING"
   exit 1
 fi
 
@@ -31,6 +25,7 @@ CONF_DIR="$HOME/.config/wireplumber/wireplumber.conf.d"
 CONF_FILE="$CONF_DIR/51-oneplus-buds-pro.conf"
 
 mkdir -p "$CONF_DIR"
+
 cat > "$CONF_FILE" << 'EOF'
 monitor.bluez.properties = {
   bluez5.enable-aac = false
