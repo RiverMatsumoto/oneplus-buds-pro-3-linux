@@ -1,5 +1,5 @@
 
-# OnePlus Buds Pro (3) – Linux Audio Fix (PipeWire / WirePlumber)
+# OnePlus Buds Pro (3) – Arch Linux Audio Fix (PipeWire / WirePlumber)
 
 OnePlus Buds Pro 3 on Linux sometimes connects but doesn't output sound
 
